@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Download iPhone Shortcuts for a Farsi and English translation Worker.">
+  <title>Farsi Bridge Shortcuts</title>
+  <style>
+    :root { color-scheme: dark; --bg: #101719; --panel: #192326; --border: #344448; --text: #ecf4ef; --muted: #b6c7c2; --mint: #a5efd0; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--text); background: var(--bg); font: 1rem/1.6 system-ui, sans-serif; }
+    main { width: min(100% - 2rem, 58rem); margin: auto; padding: clamp(2.5rem, 9vw, 6rem) 0 3rem; }
+    h1, h2 { margin: 0 0 .65rem; line-height: 1.1; }
+    h1 { font-size: clamp(2.5rem, 8vw, 5rem); letter-spacing: -.055em; }
+    h2 { font-size: 1.45rem; }
+    p { margin: .55rem 0 1rem; color: var(--muted); }
+    header p { font-size: 1.15rem; max-width: 42rem; }
+    code { padding: .1rem .3rem; background: #111b1d; border-radius: .3rem; color: var(--mint); }
+    .downloads { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1rem; margin: 2rem 0; }
+    article { display: flex; flex-direction: column; align-items: flex-start; border: 1px solid var(--border); background: var(--panel); border-radius: 1rem; padding: 1.35rem; }
+    article a { margin-top: auto; }
+    .download { display: inline-block; border: 1px solid var(--mint); border-radius: .45rem; padding: .5rem .8rem; background: var(--mint); color: #10211c; font-weight: 700; text-decoration: none; }
+    a:focus-visible { outline: 2px solid var(--mint); outline-offset: 4px; }
+    .download:hover { background: #c5f8e3; }
+    section { border-top: 1px solid var(--border); padding-top: 1.25rem; margin-top: 1.65rem; }
+    ol { margin: .5rem 0 .8rem; padding-left: 1.4rem; }
+    li { margin: .4rem 0; }
+    .examples { display: grid; gap: .6rem; }
+    .examples code { display: block; width: fit-content; padding: .45rem .7rem; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Farsi Bridge Shortcuts</h1>
+    <p>Translate Farsi and English on your iPhone using your own Farsi Bridge Worker. Choose whether to preview the translation or send it to yourself in Messages.</p>
+  </header>
+
+  <div class="downloads">
+    <article>
+      <h2>Preview Translation</h2>
+      <p>Displays the result in Shortcuts. Try this first to check your Worker URL and token.</p>
+      <a class="download" href="Preview-Translation.shortcut" download>Download Preview</a>
+    </article>
+    <article>
+      <h2>Text My Translation</h2>
+      <p>Sends the result to your own number with the label <code>Translation:</code>.</p>
+      <a class="download" href="Text-My-Translation.shortcut" download>Download Self-Text</a>
+    </article>
+  </div>
+
+  <section>
+    <h2>Install on your iPhone</h2>
+    <ol>
+      <li>Open this page in Safari on your iPhone and tap a download. Open the downloaded <code>.shortcut</code> file from Safari’s Downloads list or the Files app.</li>
+      <li>In Shortcuts, tap <strong>Set Up Shortcut</strong>. Enter your HTTPS Worker URL ending in <code>/translate</code> and your Shortcuts token without <code>Bearer</code>. Self-Text also asks for your own phone number with the country code.</li>
+      <li>Copy a sample below in Messages or Safari, then run the shortcut. If iOS asks for permission to reach your Worker or send a message, review and approve it on your iPhone.</li>
+    </ol>
+    <p>Enter your details in the Shortcuts app. Share this page or the original download before setup to keep those details private.</p>
+    <div class="examples">
+      <code>from gma: <bdi lang="fa" dir="rtl">چه ساعتی می‌آیی؟</bdi></code>
+      <code>to gma: What would you like to eat?</code>
+    </div>
+  </section>
+
+  <section>
+    <h2>Run Self-Text automatically</h2>
+    <ol>
+      <li>Create a <strong>Message</strong> automation in Shortcuts. Set <strong>Sender</strong> to your own contact and <strong>Message Contains</strong> to <code>from gma:</code>. Choose <strong>Run Immediately</strong> or turn off <strong>Confirm Before Run</strong>, depending on your iOS version.</li>
+      <li>Add <strong>Run Shortcut</strong>, select <strong>Text My Translation</strong>, and pass the incoming message as its input. If the input offers a <strong>Message</strong> field, choose it to pass only the message body.</li>
+      <li>Send yourself the Farsi sample and check for a second message labeled <code>Translation:</code>. Add another automation for <code>to gma:</code> to translate in the other direction.</li>
+    </ol>
+    <p>If your phone doesn’t trigger on self-messages, copy the prefixed message and run Self-Text manually.</p>
+  </section>
+</main>
+</body>
+</html>
