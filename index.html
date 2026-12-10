@@ -32,46 +32,15 @@
 <body>
 <main>
   <header>
-    <h1>Farsi Bridge Shortcuts</h1>
-    <p>Translate Farsi and English on your iPhone using your own Farsi Bridge Worker. Choose whether to preview the translation or send it to yourself in Messages.</p>
+    <h1>Text My Translation</h1>
+    <p>Share a message or type one. Your Worker translates between Farsi and English, and your iPhone texts the result to you.</p>
+    <a class="download" href="Text-My-Translation.shortcut" download>Download the iPhone shortcut</a>
   </header>
-
-  <div class="downloads">
-    <article>
-      <h2>Preview Translation</h2>
-      <p>Displays the result in Shortcuts. Try this first to check your Worker URL and token.</p>
-      <a class="download" href="Preview-Translation.shortcut" download>Download Preview</a>
-    </article>
-    <article>
-      <h2>Text My Translation</h2>
-      <p>Sends the result to your own number with the label <code>Translation:</code>.</p>
-      <a class="download" href="Text-My-Translation.shortcut" download>Download Self-Text</a>
-    </article>
-  </div>
-
-  <section>
-    <h2>Install on your iPhone</h2>
-    <ol>
-      <li>Open this page in Safari on your iPhone and tap a download. Open the downloaded <code>.shortcut</code> file from Safari’s Downloads list or the Files app.</li>
-      <li>In Shortcuts, tap <strong>Set Up Shortcut</strong>. Enter your HTTPS Worker URL ending in <code>/translate</code> and your Shortcuts token without <code>Bearer</code>. Self-Text also asks for your own phone number with the country code.</li>
-      <li>Copy a sample below in Messages or Safari, then run the shortcut. If iOS asks for permission to reach your Worker or send a message, review and approve it on your iPhone.</li>
-    </ol>
-    <p>Enter your details in the Shortcuts app. Share this page or the original download before setup to keep those details private.</p>
-    <div class="examples">
-      <code>from gma: <bdi lang="fa" dir="rtl">چه ساعتی می‌آیی؟</bdi></code>
-      <code>to gma: What would you like to eat?</code>
-    </div>
-  </section>
-
-  <section>
-    <h2>Run Self-Text automatically</h2>
-    <ol>
-      <li>Create a <strong>Message</strong> automation in Shortcuts. Set <strong>Sender</strong> to your own contact and <strong>Message Contains</strong> to <code>from gma:</code>. Choose <strong>Run Immediately</strong> or turn off <strong>Confirm Before Run</strong>, depending on your iOS version.</li>
-      <li>Add <strong>Run Shortcut</strong>, select <strong>Text My Translation</strong>, and pass the incoming message as its input. If the input offers a <strong>Message</strong> field, choose it to pass only the message body.</li>
-      <li>Send yourself the Farsi sample and check for a second message labeled <code>Translation:</code>. Add another automation for <code>to gma:</code> to translate in the other direction.</li>
-    </ol>
-    <p>If your phone doesn’t trigger on self-messages, copy the prefixed message and run Self-Text manually.</p>
-  </section>
-</main>
-</body>
-</html>
+  <section><h2>Install and try it</h2><ol>
+    <li>Download in Safari. Open the file in Downloads, then choose Set Up Shortcut. Replace the previous copy if prompted.</li>
+    <li>On your iPhone, enter your own HTTPS Worker address ending in <code>/translate</code>, your Shortcuts token without <code>Bearer</code>, and your own phone number including country code. Share only the blank download.</li>
+    <li>Run the shortcut and enter <em>What would you like to eat?</em> Allow the connection and Messages permissions if prompted. Look for a Farsi text labeled <code>Translation:</code>.</li>
+    <li>For English output, share or paste a message written in Farsi. You can override the direction with <code>from gma:</code> for English or <code>to gma:</code> for Farsi.</li>
+  </ol></section>
+  <section><h2>Translate incoming messages</h2><p>In Shortcuts, create a Message automation. Select the sender and set Message Contains to <code>from gma:</code>. Select Run Immediately if available. Add Run Shortcut, select Text My Translation, and pass the incoming message body as its input. Keeping the prefix filter prevents translated replies from triggering the automation.</p></section>
+</main></body></html>

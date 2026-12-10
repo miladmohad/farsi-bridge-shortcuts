@@ -3,7 +3,7 @@
 #define color teal
 #define inputs text
 #define from sharesheet
-#define noinput getclipboard
+#define noinput askfor text
 #include 'actions/web'
 #include 'actions/text'
 #include 'actions/contacts'
@@ -17,13 +17,7 @@ const workerUrl = text(worker)
 const bearerToken = text(token)
 const ownNumber = text(recipient)
 
-const input = getText(ShortcutInput)
-const message = trimWhitespace(input)
-const prefix = matchText('^(from|to) gma:\s*\S', message, false)
-if !prefix {
-    showNotification("Start the message with from gma: or to gma:.")
-    stop()
-}
+const message = getText(ShortcutInput)
 const validUrl = matchText('^https://[A-Za-z0-9.-]+/translate$', workerUrl)
 if !validUrl {
     showNotification("Set an HTTPS Worker URL ending in /translate in Shortcut Setup.")
@@ -38,11 +32,12 @@ if !validNumber {
     showNotification("Enter your own phone number in international format in Shortcut Setup.")
     stop()
 }
-const response = jsonRequest(workerUrl, "POST", {"text": "{message}"}, {"Authorization": "Bearer {bearerToken}"})
+const response = jsonRequest(workerUrl, "POST", {"text": "{message}", "targetLang": "auto"}, {"Authorization": "Bearer {bearerToken}"})
 const payload = getDictionary(response)
 const translation = getValue(payload, "translation")
 if !translation {
-    showNotification("The Worker did not return a translation. Check your URL and token.")
+    const reason = getValue(payload, "error")
+    showNotification("Translation failed. {reason}")
     stop()
 }
 const recipientNumber = phoneNumber(ownNumber)
