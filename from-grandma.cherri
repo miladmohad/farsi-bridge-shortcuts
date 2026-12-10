@@ -1,0 +1,39 @@
+#define name From Grandma
+#define version 17
+#define color teal
+#define inputs text
+#define from sharesheet
+#include 'actions/web'
+#include 'actions/text'
+action 'sendmessage' sendToContact(text message: 'WFSendMessageContent', bool prompt: 'ShowWhenRun')
+
+#question worker "Enter your HTTPS Worker URL, including /translate" ""
+#question token "Enter your Shortcuts token, without Bearer" ""
+
+const input = getText(ShortcutInput)
+const message = trimWhitespace(input)
+if !message {
+    stop()
+}
+
+const workerUrl = text(worker)
+const bearerToken = text(token)
+
+const validUrl = matchText('^https://[A-Za-z0-9.-]+/translate$', workerUrl)
+if !validUrl {
+    showNotification("Set an HTTPS Worker URL ending in /translate in Shortcut Setup.")
+    stop()
+}
+if !bearerToken {
+    showNotification("Set your Shortcuts token in Shortcut Setup.")
+    stop()
+}
+const response = jsonRequest(workerUrl, "POST", {"text": "{message}", "sourceLang": "fa", "targetLang": "en"}, {"Authorization": "Bearer {bearerToken}"})
+const payload = getDictionary(response)
+const translation = getValue(payload, "translation")
+if !translation {
+    const reason = getValue(payload, "error")
+    showNotification("Translation failed. {reason}")
+    stop()
+}
+sendToContact("Translation: {translation}", false)

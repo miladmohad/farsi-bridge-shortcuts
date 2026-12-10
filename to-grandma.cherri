@@ -1,23 +1,27 @@
-#define name Text My Translation
+#define name To Grandma
 #define version 17
 #define color teal
 #define inputs text
 #define from sharesheet
-#define noinput askfor text
 #include 'actions/web'
 #include 'actions/text'
-#include 'actions/contacts'
-#include 'actions/sharing'
+action 'sendmessage' sendToContact(text message: 'WFSendMessageContent', bool prompt: 'ShowWhenRun')
 
 #question worker "Enter your HTTPS Worker URL, including /translate" ""
 #question token "Enter your Shortcuts token, without Bearer" ""
-#question recipient "Enter your own phone number, including country code" ""
+
+const input = getText(ShortcutInput)
+const message = trimWhitespace(input)
+if !message {
+    stop()
+}
+if message beginsWith "Translation:" {
+    stop()
+}
 
 const workerUrl = text(worker)
 const bearerToken = text(token)
-const ownNumber = text(recipient)
 
-const message = getText(ShortcutInput)
 const validUrl = matchText('^https://[A-Za-z0-9.-]+/translate$', workerUrl)
 if !validUrl {
     showNotification("Set an HTTPS Worker URL ending in /translate in Shortcut Setup.")
@@ -27,12 +31,7 @@ if !bearerToken {
     showNotification("Set your Shortcuts token in Shortcut Setup.")
     stop()
 }
-const validNumber = matchText('^\+[1-9][0-9]{6,14}$', ownNumber)
-if !validNumber {
-    showNotification("Enter your own phone number in international format in Shortcut Setup.")
-    stop()
-}
-const response = jsonRequest(workerUrl, "POST", {"text": "{message}", "targetLang": "auto"}, {"Authorization": "Bearer {bearerToken}"})
+const response = jsonRequest(workerUrl, "POST", {"text": "{message}", "sourceLang": "en", "targetLang": "fa"}, {"Authorization": "Bearer {bearerToken}"})
 const payload = getDictionary(response)
 const translation = getValue(payload, "translation")
 if !translation {
@@ -40,5 +39,4 @@ if !translation {
     showNotification("Translation failed. {reason}")
     stop()
 }
-const recipientNumber = phoneNumber(ownNumber)
-sendMessage(recipientNumber, "Translation: {translation}", false)
+sendToContact("{translation}", false)

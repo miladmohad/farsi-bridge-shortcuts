@@ -32,15 +32,24 @@
 <body>
 <main>
   <header>
-    <h1>Text My Translation</h1>
-    <p>Share a message or type one. Your Worker translates between Farsi and English, and your iPhone texts the result to you.</p>
-    <a class="download" href="Text-My-Translation.shortcut" download>Download the iPhone shortcut</a>
+    <h1>Farsi Bridge</h1>
+    <p>Read Grandma's messages in English. Text yourself in English to send her a reply in Farsi.</p>
   </header>
-  <section><h2>Install and try it</h2><ol>
-    <li>Download in Safari. Open the file in Downloads, then choose Set Up Shortcut. Replace the previous copy if prompted.</li>
-    <li>On your iPhone, enter your own HTTPS Worker address ending in <code>/translate</code>, your Shortcuts token without <code>Bearer</code>, and your own phone number including country code. Share only the blank download.</li>
-    <li>Run the shortcut and enter <em>What would you like to eat?</em> Allow the connection and Messages permissions if prompted. Look for a Farsi text labeled <code>Translation:</code>.</li>
-    <li>For English output, share or paste a message written in Farsi. You can override the direction with <code>from gma:</code> for English or <code>to gma:</code> for Farsi.</li>
+  <div class="downloads">
+    <article><h2>From Grandma</h2><p>Translates her message into English and texts you the result, starting with <code>Translation:</code>.</p>
+    <a class="download" href="From-Grandma.shortcut" download>Download From Grandma</a></article>
+    <article><h2>To Grandma</h2><p>Translates your self-text into Farsi and sends it to Grandma. A self-text beginning with <code>Translation:</code> stops here.</p>
+    <a class="download" href="To-Grandma.shortcut" download>Download To Grandma</a></article>
+  </div>
+  <section><h2>Set the recipients once</h2><ol>
+    <li>Open both downloads in Safari on your iPhone. Open each file in Shortcuts and enter your private HTTPS Worker URL ending in <code>/translate</code> and your Shortcuts token.</li>
+    <li>Edit <strong>From Grandma</strong>. In the final <strong>Send Message</strong> action, tap <strong>Recipients</strong> and select your own Messages number from your contact card.</li>
+    <li>Edit <strong>To Grandma</strong>. In its final <strong>Send Message</strong> action, select Grandma's Messages number from her contact card. Save both shortcuts. Share only the original downloads.</li>
   </ol></section>
-  <section><h2>Translate incoming messages</h2><p>In Shortcuts, create a Message automation. Select the sender and set Message Contains to <code>from gma:</code>. Select Run Immediately if available. Add Run Shortcut, select Text My Translation, and pass the incoming message body as its input. Keeping the prefix filter prevents translated replies from triggering the automation.</p></section>
+  <section><h2>Connect the two Message automations</h2><ol>
+    <li>Disable any previous Farsi Bridge Message automation so each message is handled once.</li>
+    <li>In Shortcuts, create a <strong>Message</strong> automation. Set <strong>Sender</strong> to Grandma and leave <strong>Message Contains</strong> empty. Choose <strong>Run Immediately</strong> if shown.</li>
+    <li>Add <strong>Run Shortcut</strong>, choose <strong>From Grandma</strong>, and set its input to the incoming message's <strong>Content</strong> or message body. Save.</li>
+    <li>Repeat with <strong>Sender</strong> set to your own Messages identity and <strong>Run Shortcut</strong> set to <strong>To Grandma</strong>. Pass the message body again. Allow Messages and Worker access if iOS prompts.</li>
+  </ol><p>Use your self-conversation for replies intended for Grandma. Every incoming self-text without the reserved prefix is eligible for forwarding. The second automation depends on Messages delivering your self-text as an incoming message on that iPhone.</p></section>
 </main></body></html>
