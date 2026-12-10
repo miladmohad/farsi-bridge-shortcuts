@@ -1,7 +1,7 @@
 #define name From Grandma
 #define version 17
 #define color teal
-#define inputs text
+#define inputs image, text
 #define from sharesheet
 #include 'actions/web'
 #include 'actions/text'
@@ -10,8 +10,19 @@ action 'sendmessage' sendToContact(text message: 'WFSendMessageContent', bool pr
 #question worker "Enter your HTTPS Worker URL, including /translate" ""
 #question token "Enter your Shortcuts token, without Bearer" ""
 
-const input = getText(ShortcutInput)
-const message = trimWhitespace(input)
+// Compare native types before allowing any conversion to text.
+const sample = text("Caption")
+const textType = typeOf(sample)
+@body = ""
+for part in ShortcutInput {
+    const partType = typeOf(@part)
+    if partType == textType {
+        // Messages can embed an object replacement character for an attachment.
+        const caption = replaceText('\uFFFC', "", @part, true, true)
+        @body = "{@body}\n{caption}"
+    }
+}
+const message = trimWhitespace(@body)
 if !message {
     stop()
 }
